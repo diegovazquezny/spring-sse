@@ -1,0 +1,45 @@
+
+### Start Microservices
+Run each command in a seperate terminal
+
+```
+npm run start-book
+```
+
+```
+npm run start-author
+```
+
+```
+npm run start-publisher
+```
+
+### Start Java GQL Server
+
+```
+./graphql-stream-server/scripts/run-graphql.sh
+```
+
+### Run Queries in Graphiql
+
+http://localhost:8080/graphiql?path=/graphql
+
+#### Sample query
+```
+query bookDetails {
+  bookById(id: "book-1") {
+    id
+    name
+    pageCount
+    author {
+      id
+      firstName
+      lastName
+    }
+    publisher {
+      id
+      name
+    }
+  }
+}
+```
