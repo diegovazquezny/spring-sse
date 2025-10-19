@@ -1,5 +1,12 @@
 
 ### Start Microservices
+
+```
+./graphql-stream-server/scripts/run-microservices.sh
+```
+
+OR
+
 Run each command in a seperate terminal
 
 ```
