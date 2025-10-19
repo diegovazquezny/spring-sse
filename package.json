@@ -8,11 +8,14 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start-bank": "node ./bank-server/index.js",
-    "start-expenses": "node ./expenses-server/index.js",
-    "start-pnl": "node ./PnL-server/index.js"
+    "start-author": "nodemon ./author-server/index.js",
+    "start-book": "nodemon ./book-server/index.js",
+    "start-publisher": "nodemon ./publisher-server/index.js"
   },
   "dependencies": {
     "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.15"
   }
 }
