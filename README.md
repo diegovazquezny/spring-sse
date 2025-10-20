@@ -2,7 +2,7 @@
 ### Start Microservices
 
 ```
-./graphql-stream-server/scripts/run-microservices.sh
+./scripts/run-microservices.sh
 ```
 
 OR
@@ -24,7 +24,13 @@ npm run start-publisher
 ### Start Java GQL Server
 
 ```
-./graphql-stream-server/scripts/run-graphql.sh
+./scripts/run-graphql.sh
+```
+
+### Start Client
+
+```
+./scripts/run-client.sh
 ```
 
 ### Run Queries in Graphiql
