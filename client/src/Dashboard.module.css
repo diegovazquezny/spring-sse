@@ -1,0 +1,13 @@
+.DashboardContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.WidgetContainer {
+  display: flex;
+  flex-direction: column;
+  height: 250px;
+  width: 250px;
+  border: 1px solid #b10b0b;
+}

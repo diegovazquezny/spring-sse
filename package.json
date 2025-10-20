@@ -8,9 +8,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start-author": "nodemon ./author-server/index.js",
-    "start-book": "nodemon ./book-server/index.js",
-    "start-publisher": "nodemon ./publisher-server/index.js"
+    "start-author": "nodemon ./microservices/author-server/index.js",
+    "start-book": "nodemon ./microservices/book-server/index.js",
+    "start-publisher": "nodemon ./microservices/publisher-server/index.js"
   },
   "dependencies": {
     "@apollo/client": "^4.0.7",

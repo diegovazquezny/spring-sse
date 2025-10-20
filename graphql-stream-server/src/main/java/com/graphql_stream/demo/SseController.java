@@ -25,7 +25,7 @@ public class SseController {
     return apiService.getAllData("book-1", "author-1", "publisher-1")
         .map(data -> ServerSentEvent.<Object>builder()
             .id(UUID.randomUUID().toString())
-            .event("sse-stream")
+            .event("message")
             .data(data)
             .build());
   }

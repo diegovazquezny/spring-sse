@@ -5,7 +5,6 @@ import App from "./App.tsx";
 import { ApolloClient, HttpLink, InMemoryCache } from "@apollo/client";
 import {
   Defer20220824Handler,
-  GraphQL17Alpha2Handler,
 } from "@apollo/client/incremental";
 import { ApolloProvider } from "@apollo/client/react";
 

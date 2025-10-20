@@ -38,16 +38,16 @@ function App() {
     },
   });
 
-  console.log("dataState:", dataState);
   console.log("Data:", data);
 
   if (error) return `Error! ${error.message}`;
-  if (dataState === "empty") return "Loading...";
 
+  const heading =
+    dataState === "complete" ? "GraphQL Data Fetched" : "Loading...";
 
   return (
     <div>
-      <h1>Vite + React</h1>
+      <h1>{heading}</h1>
       <Dashboard />
     </div>
   );
