@@ -7,6 +7,8 @@ import org.springframework.graphql.data.method.annotation.SchemaMapping;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.reactive.function.client.WebClient;
 
+import reactor.core.publisher.Mono;
+
 @Controller
 public class BookController {
 
@@ -17,42 +19,39 @@ public class BookController {
     this.webClient = webClient;
   }
 
-  private Book getBook(String id) {
+  private Mono<Book> getBook(String id) {
     return webClient.get()
         .uri("http://localhost:3001/book/{id}", id)
         .retrieve()
-        .bodyToMono(Book.class)
-        .block();
+        .bodyToMono(Book.class);
   }
 
-  private Author getAuthor(String id) {
+  private Mono<Author> getAuthor(String id) {
     return webClient.get()
         .uri("http://localhost:3000/author/{id}", id)
         .retrieve()
-        .bodyToMono(Author.class)
-        .block();
+        .bodyToMono(Author.class);
   }
 
-  private Publisher getPublisher(String id) {
+  private Mono<Publisher> getPublisher(String id) {
     return webClient.get()
         .uri("http://localhost:3002/publisher/{id}", id)
         .retrieve()
-        .bodyToMono(Publisher.class)
-        .block();
+        .bodyToMono(Publisher.class);
   }
 
   @QueryMapping
-  public Book bookById(@Argument String id) {
+  public Mono<Book> bookById(@Argument String id) {
     return getBook(id);
   }
 
   @SchemaMapping
-  public Author author(Book book) {
+  public Mono<Author> author(Book book) {
     return getAuthor(book.authorId());
   }
 
   @SchemaMapping
-  public Publisher publisher(Book book) {
+  public Mono<Publisher> publisher(Book book) {
     return getPublisher(book.publisherId());
   }
 }

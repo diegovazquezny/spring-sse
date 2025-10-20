@@ -1,0 +1,8 @@
+logging:
+  level:
+    org.springframework.web: DEBUG
+    com.netflix.graphql.dgs: DEBUG
+    graphql: DEBUG
+    reactor.netty: DEBUG
+    org.springframework.http: DEBUG
+    org.springframework.web.reactive: DEBUG
