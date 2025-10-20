@@ -2,6 +2,8 @@ const express = require("express");
 const app = express();
 const port = 3002;
 
+const duration = 3000;
+
 const PUBLISHERS = [
   { id: "publisher-1", name: "Penguin" },
   { id: "publisher-2", name: "Seagull" },
@@ -18,10 +20,13 @@ app.get("/publisher/:publisherId", (req, res) => {
   }
   console.log(`Found publisher: ${JSON.stringify(publisher)}`);
   globalThis.setTimeout(() => {
-    res.send(publisher);
-  }, 3000);
+    res.send({
+      ...publisher,
+      duration,
+    });
+  }, duration);
 });
 
 app.listen(port, () => {
-  console.log(`PnL server app listening on port ${port}`);
+  console.log(`Publisher server app listening on port ${port}`);
 });

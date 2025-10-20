@@ -1,5 +1,7 @@
 package com.graphql_stream.demo;
 
+import java.time.Duration;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
@@ -42,6 +44,10 @@ public class BookController {
         .bodyToMono(Publisher.class);
   }
 
+  private Mono<Review> getReview(String id) {
+    return Mono.delay(Duration.ofSeconds(3)).thenReturn(new Review(id, "This is a review for book " + id));
+  }
+
   @QueryMapping
   public Mono<Book> bookById(@Argument String id) {
     return getBook(id);
@@ -55,5 +61,10 @@ public class BookController {
   @SchemaMapping
   public Mono<Publisher> publisher(Book book) {
     return getPublisher(book.publisherId());
+  }
+
+  @SchemaMapping
+  public Mono<Review> review(Book book) {
+    return getReview(book.id());
   }
 }

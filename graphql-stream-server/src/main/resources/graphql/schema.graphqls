@@ -10,6 +10,7 @@ type Book {
     pageCount: Int
     author: Author
     publisher: Publisher
+    review: Review
 }
 
 type Author {
@@ -21,4 +22,9 @@ type Author {
 type Publisher {
     id: ID
     name: String
+}
+
+type Review {
+    id: ID
+    content: String
 }

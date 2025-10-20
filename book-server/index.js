@@ -2,6 +2,8 @@ const express = require("express");
 const app = express();
 const port = 3001;
 
+const duration = 2000;
+
 const BOOKS = [
   { id: "book-1", name: "The Great Gatsby", authorId: "author-1", pageCount: 180, publisherId: "publisher-1" },
   { id: "book-2", name: "1984", authorId: "author-2", pageCount: 328, publisherId: "publisher-2" },
@@ -18,8 +20,11 @@ app.get("/book/:bookId", (req, res) => {
   }
   console.log(`Found book: ${JSON.stringify(book)}`);
   globalThis.setTimeout(() => {
-    res.send(book);
-  }, 2000);
+    res.send({
+      ...book,
+      duration,
+    });
+  }, duration);
 });
 
 app.listen(port, () => {

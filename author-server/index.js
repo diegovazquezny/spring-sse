@@ -2,11 +2,13 @@ const express = require("express");
 const app = express();
 const port = 3000;
 
+const duration = 1000;
+
 const AUTHORS = [
   { id: "author-1", firstName: "Alice", lastName: "Smith" },
   { id: "author-2", firstName: "Bob", lastName: "Johnson" },
   { id: "author-3", firstName: "Charlie", lastName: "Williams" },
-]
+];
 
 app.get("/author/:authorId", (req, res) => {
   const { authorId } = req.params;
@@ -18,8 +20,11 @@ app.get("/author/:authorId", (req, res) => {
   }
   console.log(`Found author: ${JSON.stringify(author)}`);
   globalThis.setTimeout(() => {
-    res.send(author);
-  }, 1000);
+    res.send({
+      ...author,
+      duration,
+    });
+  }, duration);
 });
 
 app.listen(port, () => {
