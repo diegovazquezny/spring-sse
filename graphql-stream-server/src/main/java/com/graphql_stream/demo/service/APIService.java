@@ -4,9 +4,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
-import com.graphql_stream.demo.Author;
-import com.graphql_stream.demo.Book;
-import com.graphql_stream.demo.Publisher;
+import com.graphql_stream.demo.models.Author;
+import com.graphql_stream.demo.models.Book;
+import com.graphql_stream.demo.models.Publisher;
 
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;

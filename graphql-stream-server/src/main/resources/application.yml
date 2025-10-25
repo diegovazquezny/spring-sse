@@ -6,3 +6,4 @@ logging:
     reactor.netty: DEBUG
     org.springframework.http: DEBUG
     org.springframework.web.reactive: DEBUG
+    org.springframework.data.redis: DEBUG

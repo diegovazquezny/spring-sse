@@ -1,4 +1,4 @@
-package com.graphql_stream.demo;
+package com.graphql_stream.demo.controllers;
 
 import java.util.UUID;
 

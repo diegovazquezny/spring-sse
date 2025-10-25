@@ -1,4 +1,4 @@
-package com.graphql_stream.demo;
+package com.graphql_stream.demo.controllers;
 
 import java.time.Duration;
 
@@ -9,6 +9,11 @@ import org.springframework.graphql.data.method.annotation.SchemaMapping;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.reactive.function.client.WebClient;
+
+import com.graphql_stream.demo.models.Author;
+import com.graphql_stream.demo.models.Book;
+import com.graphql_stream.demo.models.Publisher;
+import com.graphql_stream.demo.models.Review;
 
 import reactor.core.publisher.Mono;
 
