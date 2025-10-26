@@ -60,3 +60,11 @@ query bookDetails {
 ### Run Redis in Docker
 docker build -t redis ./docker/redis
 docker run -d -p 6379:6379 redis
+
+### Resources
+[Redis and Spring Course](https://redis.io/learn/develop/java/redis-and-spring-course/lesson_2)
+
+[Redis - BRPOP](https://redis.io/docs/latest/commands/brpop/)
+
+[Redis - List operations](https://docs.spring.io/spring-data/redis/docs/current/api/org/springframework/data/redis/core/ListOperations.html#rightPop(K,long,java.util.concurrent.TimeUnit))
+

@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
+// https://redis.io/learn/develop/java/redis-and-spring-course/lesson_2
+
 @RestController
 @RequestMapping("/api/redis")
 public class RedisController {
