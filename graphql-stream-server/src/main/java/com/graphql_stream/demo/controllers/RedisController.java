@@ -34,14 +34,16 @@ public class RedisController {
   }
 
   @GetMapping("/pop/{key}")
-  public Map.Entry<String, List<String>> getString(@PathVariable("key") String key) {
-    List<String> value = template.opsForList().rightPop(STRING_KEY_PREFIX + key, 30 * 1000, TimeUnit.MILLISECONDS);
-
+  public Map.Entry<String, String> getString(@PathVariable("key") String key) {
+    List<String> value = template.opsForList().rightPop(STRING_KEY_PREFIX + key, 10, TimeUnit.SECONDS);
+    
     if (value == null) {
       throw new ResponseStatusException(HttpStatus.NOT_FOUND, "key not found");
     }
 
-    return new SimpleEntry<>(key, value);
+    String top = value.getFirst();
+
+    return new SimpleEntry<>(key, top);
 
   }
 }
