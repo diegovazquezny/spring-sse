@@ -1,8 +1,14 @@
 import "./App.css";
-import React from "react";
+import React, { type JSX } from "react";
 import { gql } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import Dashboard from "./Dashboard";
+import Login from "./Login";
+
+interface Props {
+  data: unknown;
+  setPageName: (pageName: string) => void;
+}
 
 const QUERY = gql`
   query bookDetails($id: ID) {
@@ -31,24 +37,29 @@ const QUERY = gql`
   }
 `;
 
+const Router = (pageName: string, props: Props) => {
+  const routes: Record<string, JSX.Element> = {
+    login: <Login setPageName={props.setPageName} />,
+    homepage: <Dashboard />,
+  };
+  return routes[pageName] ?? routes.login;
+};
+
 function App() {
+  const [pageName, setPageName] = React.useState("login");
   const { dataState, error, data } = useQuery(QUERY, {
     variables: {
       id: "book-1",
     },
   });
 
-  console.log("Data:", data);
+  console.log("Data state:", dataState, "Data:", data);
 
   if (error) return `Error! ${error.message}`;
 
-  const heading =
-    dataState === "complete" ? "GraphQL Data Fetched" : "Loading...";
-
   return (
     <div>
-      <h1>{heading}</h1>
-      <Dashboard />
+      {Router(pageName, { data, setPageName })}
     </div>
   );
 }

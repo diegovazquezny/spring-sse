@@ -51,6 +51,17 @@ export default function Dashboard() {
     }
   }, [events]);
 
+  useEffect(() => {
+    const requestOptions = {
+      method: "GET",
+    };
+
+    fetch("http://localhost:8080/api/redis/pop/name", requestOptions)
+      .then((response) => response.text())
+      .then((result) => console.log("BRPOP ===>", result))
+      .catch((error) => console.error(error));
+  }, []);
+
   return (
     <div className={s.DashboardContainer}>
       <BookWidget loading={!events.bookEvent} bookEvent={events.bookEvent} />
